@@ -1,0 +1,59 @@
+# Chapter keep-index-true's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"1 - len(index) / index.stats.nodes" = "one minus the length of the index over index dot stats dot nodes"
+"IndexIDMap2" = "index I D map two"
+"FreshDiskANN" = "fresh disk ann"
+"arXiv" = "archive"
+"index_dense.hpp" = "index dense dot H P P"
+"index.hpp" = "index dot H P P"
+
+[words]
+
+[[tables]]
+section = "more-papers"
+starts = "| Papers |"
+say = "A table of recall and comparisons at width 64, for titles and for abstracts, at 10,000, 20,000 and 100,000 papers. At each larger size, recall is lower and the comparisons are higher, on both sets. Titles go from {{out:same-settings-more-papers:recall_titles_10000}} to {{out:same-settings-more-papers:recall_titles_100000}}, and abstracts from {{out:same-settings-more-papers:recall_abstracts_10000}} to {{out:same-settings-more-papers:recall_abstracts_100000}}."
+
+[[tables]]
+section = "a-changed-mix"
+starts = "| Titles from |"
+say = "A table of the two sets of centres at nearly equal recall. For math titles, the old centres do {{out:a-new-mix-of-fields:math_16_work_ratio}} times the work of fresh ones at a recall near {{out:a-new-mix-of-fields:math_16_fresh_recall_titles}}, and {{out:a-new-mix-of-fields:math_32_work_ratio}} times at a recall near {{out:a-new-mix-of-fields:math_32_fresh_recall_titles}}. For computer-science titles they do {{out:a-new-mix-of-fields:cs_16_work_ratio}} times the work."
+
+[[tables]]
+section = "deletes"
+starts = "| Removed |"
+say = "A table of the graph after three deletes, each beside a fresh build of the papers left, at nearly equal recall. With 10% of the papers removed, the graph does {{out:delete-and-search:removed_10_work_ratio}} times the work of the fresh build. With 30% removed it does {{out:delete-and-search:removed_30_work_ratio}} times, and with 60%, {{out:delete-and-search:removed_60_work_ratio}} times."
+
+[[tables]]
+section = "revised-papers"
+starts = "| Step |"
+say = "A table of three steps. When the graph is built, it has as many papers as slots. When the paper is removed, there is one paper fewer and the same number of slots, and the old vector is still in the saved index. When the new vector is added, the papers and the slots are equal again, and the old vector is gone."
+
+[[tables]]
+section = "churn"
+starts = "| Graph of the last window |"
+say = "A table of three graphs of the same 20,000 papers. At width 64 the fresh build has recall {{out:turn-over-the-collection:churned_fresh_recall_titles}} for {{out:turn-over-the-collection:churned_fresh_work}} comparisons. With the removed papers left in place, recall is {{out:turn-over-the-collection:in_place_64_recall_titles}}, for {{out:turn-over-the-collection:in_place_64_work}} comparisons. The churned graph has recall {{out:turn-over-the-collection:turn_4_recall_titles}}, for {{out:turn-over-the-collection:turn_4_work}}. To give the fresh recall, the graph with removed papers does {{out:turn-over-the-collection:in_place_work_ratio}} times the fresh work, and the churned graph {{out:turn-over-the-collection:churned_work_ratio}} times."
+
+[[tables]]
+section = "drift-in-service"
+starts = "| What happened since the build |"
+say = "A table of what the weekly check says in four cases. On the day of the build, and after one turn of the window, no limit is crossed, so the index is kept. After two turns recall has fallen by {{out:turn-over-the-collection:turn_2_recall_fall_titles}}, which crosses its limit. After 60% of the papers are removed, work has risen by {{out:delete-and-search:work_rise_percent}}%, which crosses the other. In both of those cases, the next step is to build a fresh index and compare."
+
+[examples.same-settings-more-papers]
+say = "A fresh graph is built at 10,000, 20,000 and 100,000 papers, each with the same settings, and searched at width 64 with the titles and with the abstracts. At the smallest size, the titles whose own paper is in the collection are scored apart from the others. At the largest size, the search is widened in steps until title recall is back to what it was at the smallest."
+
+[examples.a-new-mix-of-fields]
+say = "Two sets of cluster centres are learned, one from the computer-science papers alone and one from every paper, and all the papers are filed under each. The example prints the largest list of each set, and how many lists hold half of the math papers. Then, for math titles and for computer-science titles, it finds the old setting whose recall is nearest to the fresh one, and compares the work."
+
+[examples.delete-and-search]
+say = "A graph of 20,000 papers loses 10, 30 and then 60 percent of them at random. After each delete, the graph is set beside a fresh build of the papers left, at the width where their recalls are nearest. After the last delete, the links to the removed papers are cut and the graph is searched again. Then clusters with the same papers removed are set beside fresh clusters, and faiss is asked to remove a paper from its own graph."
+
+[examples.replace-a-revised-paper]
+say = "One paper is removed and added back under its own row, with a stand-in for its new vector. At each step the example prints the number of slots, the number of papers, and whether the old vector is in the saved index. Then it searches for the new vector, and tries to add the same paper a second time."
+
+[examples.turn-over-the-collection]
+say = "A window of 20,000 papers is kept in one graph over four turns, each removing the oldest 5,000 papers and adding 5,000 others. After each turn, recall and work at width 64 are printed. A second graph reaches the same last window by adding all the arrivals first and removing the old papers afterwards. Both are then set beside a fresh build, at the width where each gives its recall."

@@ -1,0 +1,87 @@
+# Chapter index-in-postgres's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.exact-in-sql]
+say = "The example starts two servers, one for each version of PostgreSQL, with the same 30,000 papers and an index on their vectors. It runs the query with the tie-break for {{out:exact-in-sql:title_queries}} titles, first as it stands and then with index scans turned off, and compares each list with NumPy's true ten. As it stands, {{out:exact-in-sql:wrong_lists_on_16}} lists are wrong on the older version and {{out:exact-in-sql:wrong_lists_on_18}} on the newer. With index scans off, none are wrong on either."
+
+[examples.does-the-plan-use-the-index]
+say = "The example prints the plan for six queries, as the names of its steps, and counts how many of fifty titles get a plan that walks the index, for three of those queries. For the filter on math it prints the planner's guess at the number of papers before and after statistics are gathered, and how many times dearer it estimates a sort to be than the walk. It also draws the figure."
+
+[examples.filtered-in-sql]
+say = "For each title, the example counts the math papers among its 40 nearest, first for titles from math and then for the others. After that it asks for the nearest ten in math in five ways. For each way it prints whether the recall of the two kinds of title reaches a bar, and whether any list came back short."
+
+[examples.delete-and-vacuum]
+say = "The example deletes the withdrawn papers and records them in one statement, then searches for each with its own vector. Next it deletes the 35 papers nearest to each of 60 titles, and counts the short lists before VACUUM, with the ordinary search and then with relaxed order, and again after VACUUM. It also prints whether each VACUUM cleaned the vector index: the first did not, and the second did."
+
+[examples.one-file-search]
+say = "The example puts the same 30,000 papers in one SQLite file and asks it for the nearest ten of 100 titles, by L2 and by cosine distance. For each it prints how often the first paper agrees with the truth, how many tens differ and by how many papers, and how many tens match NumPy's answer by the same distance."
+
+[[blocks]]
+section = "exact-first"
+starts = "SELECT row_id FROM papers"
+say = "A query in SQL. It selects row numbers from the papers table, orders them by the negative inner product with the question's vector and then by row number, and keeps the first ten."
+
+[[blocks]]
+section = "exact-first"
+starts = "BEGIN;"
+say = "The same query inside a transaction. A line before it turns index scans off with SET LOCAL, and COMMIT ends the transaction."
+
+[[blocks]]
+section = "read-the-plan"
+starts = "SELECT row_id FROM ("
+say = "A query inside a query. The inner one takes the ten nearest papers, ordered by distance alone. The outer one orders those ten by the distance plus zero, and then by row number."
+
+[[blocks]]
+section = "filters-come-back-short"
+starts = "BEGIN;"
+say = "A transaction. SET LOCAL puts the iterative scan in relaxed order. Then the query within a query runs with a filter: the inner one takes the ten nearest papers whose group is math, and the outer one sorts those ten by distance plus zero and then by row number."
+
+[[blocks]]
+section = "filters-come-back-short"
+starts = "CREATE INDEX math_emb_hnsw"
+say = "A statement that creates an HNSW index on the vectors, for the inner product, with a condition at the end: only where the group is math."
+
+[[blocks]]
+section = "deletes-and-vacuum"
+starts = "WITH gone AS ("
+say = "One statement in two parts. The first deletes every paper marked as withdrawn and returns its ID. The second inserts those IDs into a table of withdrawals."
+
+[[tables]]
+section = "read-the-plan"
+starts = "| Query | Plan, from the top down | Answer |"
+say = "A table of six rows, one for each query, with its plan and whether the answer is exact. Three plans walk the vector index, so their answers are approximate: the nearest ten, the ten from the index that are then sorted, and the nearest ten in math. The other three are exact: the query with a tie-break and the one with no limit both read the whole table and sort it, and the nearest ten in economics sorts the papers found through an ordinary index."
+
+[[tables]]
+section = "filters-come-back-short"
+starts = "| Search | Titles from math | Titles from outside | Short lists |"
+say = "A table of five rows, one for each way to search for math papers. Each gives a bar for the recall of titles from math, a bar for titles from outside, and whether any list was short. Without an iterative scan, titles from math reach {{out:filtered-in-sql:off_inside}}, titles from outside are {{out:filtered-in-sql:off_outside}}, and some lists are short. In the other four rows no list is short. Titles from outside reach {{out:filtered-in-sql:strict_outside}} in strict order and {{out:filtered-in-sql:relaxed_outside}} in relaxed order. With an index on math alone, at width 100, both kinds reach {{out:filtered-in-sql:partial_wider_outside}}."
+
+[terms]
+"1 GB" = "one gigabyte"
+pgvector = "pee-gee vector"
+HNSW = "H N S W"
+IVFFlat = "I V F flat"
+PostgreSQL = "post-gres Q L"
+SQLite = "S Q lite"
+sqlite-vec = "S Q lite vec"
+NumPy = "num pie"
+"<#>" = "the negative inner product operator"
+ANALYZE = "analyse"
+EXPLAIN = "explain"
+VACUUM = "vacuum"
+LOCAL = "local"
+COMMIT = "commit"
+ALTER = "alter"
+REINDEX = "re-index"
+INDEX = "index"
+CONCURRENTLY = "concurrently"
+L1 = "L one"
+"+" = "plus"
+VPID = "V P I D"
+ABDS = "A B D S"
+
+[words]
+SHOW = "show"
+DELETE = "delete"

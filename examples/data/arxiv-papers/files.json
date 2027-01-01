@@ -1,0 +1,38 @@
+{
+ "abstracts-sample.parquet": {
+  "bytes": 1071166,
+  "sha256": "34579f5b298b1b1528b7fe86ce325a5254dea3746a9b1eb4b131c8f497901604"
+ },
+ "papers.parquet": {
+  "bytes": 6204114,
+  "sha256": "b129c93e93a0c5f29d1d7ef7b76c31aa2b79b7b9e7a8e567efab3815493d3c93"
+ },
+ "queries.npz": {
+  "bytes": 2146917,
+  "sha256": "61465794127116e9adcbb6a410ea85215ab065ba8d6791d19af7eb145d858e36"
+ },
+ "queries.parquet": {
+  "bytes": 1193848,
+  "sha256": "af93c54b63a967395ccfba167a214dc2843320bc11cf9c77551d425e228f408b"
+ },
+ "vectors-1.npz": {
+  "bytes": 10675617,
+  "sha256": "8554757ab32b7ad0e5c8528d4212145885593c6caf56a7546ba475e8c88380f6"
+ },
+ "vectors-2.npz": {
+  "bytes": 10675757,
+  "sha256": "0eaff7330b977b0a349a3e598b6fa56a78b9bfe72bec9c7467bcde15779b3b89"
+ },
+ "vectors-3.npz": {
+  "bytes": 10675443,
+  "sha256": "bd9f11d4a1d3b318c711aa562420de77aa89327f1e261bbcbc04860f0522a458"
+ },
+ "vectors-4.npz": {
+  "bytes": 10673469,
+  "sha256": "7bccd6458554b9171b81a0a1ed0f56d723a1aad3dd96d927880bbbf56ba09850"
+ },
+ "vectors-5.npz": {
+  "bytes": 10674228,
+  "sha256": "4937908ab0538ceb4b127e926e3035f59e2125e38b6c46d190e00007320d1c55"
+ }
+}

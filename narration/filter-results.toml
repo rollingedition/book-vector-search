@@ -1,0 +1,49 @@
+# Chapter filter-results's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.filter-after]
+say = "The example takes the graph's ten nearest papers for every title query and cuts them by each of four filters. It finds the first title whose one-day page is empty, and that day's nearest paper to it, which exact search ranks {{out:filter-after:opening_missed_rank}}th. Then, for each filter, it prints how many papers pass, how many of the ten are left on average, and the share of pages left empty. It repeats the count for the true 100 and the true 1,000 nearest papers."
+
+[examples.scan-what-is-left]
+say = "The example scans the papers that pass the econ, one-day and one-week filters, and checks each scan against faiss's flat index, limited to the same papers. It prints the work of each scan, which is the number of papers that pass, and the recall for econ, {{out:scan-what-is-left:recall_econ_titles}}."
+
+[examples.filter-inside]
+say = "The example searches the graph and the clusters with each of four filters applied during the search. It asserts that the graph's work is {{out:filter-inside:graph_work_unfiltered}} comparisons per query with every filter and with none. For each filter it prints the graph's recall at widths 64 and 512 and the clusters' recall. It also prints how many lists are short, how many full lists have a miss, and what recall becomes when each short list is replaced by a scan."
+
+[examples.related-or-random]
+say = "The example searches two kinds of title, related ones and computer-science ones, under the econ filter and the hep-th filter, and again under a random filter that passes as many papers. For each it prints the number of questions, the recall, the number of short lists, and how many of the 1,000 papers nearest a title pass the filter. It also draws the figure."
+
+[examples.route-by-size]
+say = "The example tunes two rules for four filters: math, computer science, quantum physics and one week. The first rule is tuned on a random filter of the same size. The second is tuned on the filter itself, and questions from inside and from outside must each reach recall 0.9. For each rule it prints the choice, a width or a scan, and then the recall for both kinds of question and the work, on the judging titles."
+
+[[tables]]
+section = "after-the-search"
+starts = "| Filter and its papers | Left of ten |"
+say = "A table of four rows, one for each filter: econ, one day, one week and CC BY 4.0. Each row gives how many papers pass, how many of the ten are left on average, and the share of pages that are empty when the search returns ten, 100 and 1,000 papers. Empty pages become rarer down the table and with a longer list, but econ still has {{out:filter-after:econ_share_with_none_of_1000}} after 1,000."
+
+[[tables]]
+section = "inside-the-index"
+starts = "| Filter | Graph, width 64: recall |"
+say = "A table of four rows, one for each filter: econ, one day, one week and CC BY 4.0. Each row gives the graph's recall and short lists at width 64, the graph's recall at width 512, and the clusters' recall with 16 lists open. The graph at width 512 has the highest recall in every row. For econ even that is only {{out:filter-inside:graph_512_econ_recall_titles}}."
+
+[[tables]]
+section = "related-questions"
+starts = "| Filter and titles (questions) |"
+say = "A table of four rows: econ with related titles, econ with computer-science titles, and the same two for hep-th. Each row gives the number of questions, how many of the 1,000 papers nearest a title pass the filter, and the recall. The last two columns give the same two measures for a random filter of the same size. Under the real filters, related titles have more passing papers nearby and higher recall than under the random one, and computer-science titles have fewer and lower."
+
+[[tables]]
+section = "a-routing-rule"
+starts = "| Filter and its papers | Choice by size |"
+say = "A table of four rows, one for each filter: math, computer science, quantum physics and one week. Each row gives how many papers pass, the width that the size rule chose, and three recalls: on the random filter, for questions inside the filter, and for questions outside it. The outside recall is {{out:route-by-size:math_by_size_recall_outside}} for math, {{out:route-by-size:cs_by_size_recall_outside}} for computer science and {{out:route-by-size:quant_ph_by_size_recall_outside}} for quantum physics. For one week it is {{out:route-by-size:one_week_by_size_recall_outside}}."
+
+[[tables]]
+section = "a-routing-rule"
+starts = "| Filter | Choice by both kinds |"
+say = "A table of the same four filters under the second rule. Each row gives the choice, the recall for questions inside and outside the filter, the work per query, and the work of a scan. Math gets {{out:route-by-size:math_by_kind_choice}} and computer science gets {{out:route-by-size:cs_by_kind_choice}}. Quantum physics is scanned, and one week keeps {{out:route-by-size:one_week_by_kind_choice}}. Every recall is above 0.9."
+
+[terms]
+"Paper A scores 1 and links" = "Paper A scores one, and links"
+"2609.22228" = "paper two six zero nine, two two two two eight,"
+"2610.06666" = "paper two six one zero, zero six six six six,"

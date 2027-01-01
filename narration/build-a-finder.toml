@@ -1,0 +1,31 @@
+# Chapter build-a-finder's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.load-the-papers]
+say = "The loader opens the collection and prints its first paper, then counts its papers, which are {{out:load-the-papers:papers}}, its fields, its withdrawn papers, and its licences. It ends with the bytes each vector takes, which are {{out:load-the-papers:bytes_per_vector}}, and the collection's size in megabytes."
+
+[examples.near-by-hand]
+say = "Three short vectors are multiplied number by number and summed by hand, and the sums are checked against NumPy. Then it takes two real mathematics papers from the same field and prints their dot product and their cosine, which is {{out:near-by-hand:cosine of the pair}}."
+
+[examples.ask-a-question]
+say = "A typed question about fraud in financial transactions is embedded live with the pinned model, then scored against every paper. It prints the ten best papers, each with its field and its score. Its last line shows that the live embedding of twenty titles differs from the stored copies by at most {{out:ask-a-question:live_vs_shipped_max_difference}}."
+
+[examples.find-by-title]
+say = "The same 2,000 titles go through exact search and through a graph index at its default settings. Exact search finds {{out:find-by-title:titles_found_exact}} of their papers and the graph finds {{out:find-by-title:titles_found_index}}, after comparing each title with about {{out:find-by-title:compared_per_title}} papers. The first lost title prints, with the paper that the graph returned first instead."
+
+[examples.filter-afterwards]
+say = "Exact search takes the ten best papers for each title, and only then are papers under other licences removed. An average of {{out:filter-afterwards:cc_by_left_of_ten_mean}} papers survive, and {{out:filter-afterwards:cc_by_queries_with_none}} titles keep none. For those, the first paper that passes the filter is between rank {{out:filter-afterwards:first_cc_by_rank_nearest}} and rank {{out:filter-afterwards:first_cc_by_rank_deepest}}."
+
+[terms]
+"2609.01662" = "paper two six zero nine, zero one six six two,"
+"2611.12295" = "paper two six one one, one two two nine five,"
+"CC BY 4.0" = "C C B Y four point zero"
+"CC0" = "C C zero"
+"CC" = "C C"
+"BY" = "B Y"
+"IndexHNSWFlat" = "index H N S W flat"
+"bge-small-en-v1.5" = "B G E small E N, version one point five"
+
+[words]

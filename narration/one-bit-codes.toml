@@ -1,0 +1,102 @@
+# Chapter one-bit-codes's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"rabitq two corrections" = "rabbit Q, two corrections"
+"Add RaBitQ's two corrections" = "Add the two corrections of rabbit Q"
+"(0.3, 0.9, 0.3, −0.1)" = "nought point three, nought point nine, nought point three, minus nought point one"
+"(0.6, −0.2, 0.4, 0.2)" = "nought point six, minus nought point two, nought point four, nought point two"
+"−0.4" = "minus nought point four"
+"−1" = "minus one"
+"0.20 / 0.80 = 0.25" = "nought point two divided by nought point eight, which is nought point two five"
+"0.60 / 1.20 = 0.50" = "nought point six divided by one point two, which is nought point five"
+"IndexIVFRaBitQ" = "Index I V F rabbit Q"
+"cp.spherical = False" = "C P dot spherical equals false"
+"OPQ" = "O P Q"
+"qb" = "Q B"
+
+[[tables]]
+section = "keep-the-sign"
+starts = "| Vector | Numbers | Bits | Hamming"
+say = "A table of the query and papers A, B and C, with four numbers each, their bits, each paper's Hamming distance from the query, and its dot product with the query. By distance, paper C is nearest at one, then A at two, then B at three. By dot product the order is A at nought point two two, B at nought point nought six, and C at nought point nought two."
+
+[examples.sign-bits-by-hand]
+say = "A script that turns every paper and title into a sign code of {{out:sign-bits-by-hand:code_bytes}} bytes. It counts the bits in which one title differs from each paper, and checks that faiss's binary index finds the same distances. Recall at ten on titles is {{out:sign-bits-by-hand:recall_alone_titles}} for the codes alone, and {{out:sign-bits-by-hand:recall_depth_100_titles}} after the best hundred are rescored."
+
+[[tables]]
+section = "centring-the-vectors"
+starts = "| Vector | Centred numbers"
+say = "A table of the same four vectors after the mean is subtracted. The query's bits are zero, one, zero, zero. Paper A has zero, one, one, one. Paper B has one, one, zero, one. Paper C has zero, zero, one, zero. Each paper's Hamming distance from the query is two."
+
+[examples.centre-first]
+say = "A script that subtracts the collection's mean from every paper and title before taking the signs. The code still takes {{out:centre-first:code_bytes}} bytes. Recall at ten on titles is {{out:centre-first:recall_alone_titles}} alone, and {{out:centre-first:recall_depth_100_titles}} after rescoring a hundred."
+
+[[tables]]
+section = "keep-the-query-whole"
+starts = "| Paper | Bits | Sum over"
+say = "A table that scores each paper by adding the query's centred number where the paper's bit is one, and subtracting it where the bit is nought. Paper A scores one, paper B nought point six, and paper C minus nought point six."
+
+[examples.query-kept-whole]
+say = "A script that keeps the papers' centred bits and scores them against the title's own numbers, with no correction. Recall at ten on titles is {{out:query-kept-whole:recall_alone_titles}} alone, and {{out:query-kept-whole:recall_depth_100_titles}} after rescoring a hundred."
+
+[[tables]]
+section = "rabitq-by-hand"
+starts = "| Paper | Sum from the bits"
+say = "A table that applies the two corrections to the three papers. Paper A's sum of one is multiplied by nought point two five, and adding its product with the mean, nought point seven, gives nought point nine five. Paper B's nought point six is multiplied by nought point five, which gives nought point three and puts it ahead of A. Adding its product, nought point five, gives nought point eight. Paper C's minus nought point six is multiplied by about a third, and adding nought point six gives nought point four."
+
+[examples.rabitq-two-corrections]
+say = "A script that ranks all the papers with the first correction alone, and then with both. It prints the correlation between the two stored numbers, {{out:rabitq-two-corrections:scale_and_own_product_correlation}}. Recall at ten on titles is {{out:rabitq-two-corrections:recall_first_correction_titles}} with the first correction, and {{out:rabitq-two-corrections:recall_both_titles}} with both. faiss's index gives {{out:rabitq-two-corrections:recall_faiss_query_whole_titles}} when the query is kept whole, and {{out:rabitq-two-corrections:recall_faiss_query_cut_to_one_bit_titles}} when it is cut to one bit a number."
+
+[[tables]]
+section = "rabitq-by-hand"
+starts = "| What the code uses"
+say = "A table of recall at ten on titles after each step. Signs on both sides give {{out:sign-bits-by-hand:recall_alone_titles}}. Centring gives {{out:centre-first:recall_alone_titles}}, and keeping the query whole {{out:query-kept-whole:recall_alone_titles}}. The first correction alone lowers it to {{out:rabitq-two-corrections:recall_first_correction_titles}}, and both corrections raise it to {{out:rabitq-two-corrections:recall_both_titles}}."
+
+[examples.recall-for-bytes]
+say = "A script that measures recall at ten on titles for product codes of 48 and 64 parts, and for RaBitQ codes of one, two and four bits, each alone and after the best hundred are rescored. Its figure draws the same points against the bytes a paper takes."
+
+[[tables]]
+section = "what-each-byte-buys"
+starts = "| Code | Bytes a paper"
+say = "A table of five codes, with the bytes a paper takes and the recall at ten on titles, alone and after rescoring a hundred. The 64-part product code takes {{out:recall-for-bytes:product_64_bytes}} bytes, and gives {{out:recall-for-bytes:product_64_recall_alone_titles}} alone and {{out:recall-for-bytes:product_64_recall_rescored_100_titles}} rescored. One-bit RaBitQ takes {{out:recall-for-bytes:rabitq_1bit_bytes}} bytes, and gives {{out:recall-for-bytes:rabitq_1bit_recall_alone_titles}} and {{out:recall-for-bytes:rabitq_1bit_recall_rescored_100_titles}}. The smaller product code is lower than both, and the two-bit and four-bit codes are higher."
+
+[examples.train-it-better]
+say = "A script that trains the 64-byte product code in two other ways. The first learns the codebooks from 30,000 papers in place of 10,000. The second keeps the 10,000 and learns a rotation before the codebooks, then turns the papers and the titles together."
+
+[[tables]]
+section = "what-each-byte-buys"
+starts = "| 64-byte product code"
+say = "A table of the two better-trained product codes. With three times the papers, recall at ten on titles is {{out:train-it-better:three_times_the_papers_recall_alone_titles}} alone and {{out:train-it-better:three_times_the_papers_recall_rescored_100_titles}} after rescoring a hundred. With a learned rotation it is {{out:train-it-better:learned_rotation_recall_alone_titles}} and {{out:train-it-better:learned_rotation_recall_rescored_100_titles}}."
+
+[examples.choose-a-depth]
+say = "A script that rescores the one-bit codes' candidates at five depths, from 10 to 200, on the tuning abstracts. It keeps the smallest depth whose recall at ten reaches nought point nine seven, and then measures that depth on the judging abstracts and titles."
+
+[[tables]]
+section = "the-depth-to-rescore"
+starts = "| Depth | Recall at ten, tuning"
+say = "A table of recall at ten on the tuning abstracts for each depth. It rises from {{out:choose-a-depth:tuning_abstracts_depth_10}} at depth 10 to {{out:choose-a-depth:tuning_abstracts_depth_50}} at 50, {{out:choose-a-depth:tuning_abstracts_depth_100}} at 100, and {{out:choose-a-depth:tuning_abstracts_depth_200}} at 200."
+
+[examples.blurred-or-lost]
+say = "A script that runs three searches on the title queries: the one-bit codes with no rescoring, faiss's default graph, and the book's graph at width 64. For each it prints the recall, the titles found and lost, the work, and how often the true paper in each place comes back. Its last lines compare the lead of the first and the tenth paper with the spread of the codes' error."
+
+[[tables]]
+section = "blurred-not-lost"
+starts = "| Search | Recall at ten, titles"
+say = "A table of the three searches. The one-bit codes have {{out:blurred-or-lost:recall_codes_titles}} recall, {{out:blurred-or-lost:titles_found_codes}} titles found, and {{out:blurred-or-lost:work_codes_per_query}} comparisons a query. The default graph has {{out:blurred-or-lost:recall_default_graph_titles}} recall, {{out:blurred-or-lost:titles_found_default_graph}} titles found, and {{out:blurred-or-lost:work_default_graph_per_query}} comparisons a query. The book's graph has {{out:blurred-or-lost:recall_book_graph_titles}} recall, {{out:blurred-or-lost:titles_found_book_graph}} titles found, and {{out:blurred-or-lost:work_book_graph_per_query}} comparisons a query."
+
+[[tables]]
+section = "blurred-not-lost"
+starts = "| Place in the true ten"
+say = "A table of how often the true paper in places one, two, five and ten comes back. The codes return {{out:blurred-or-lost:codes_returned_at_place_1}} at the first place and {{out:blurred-or-lost:codes_returned_at_place_10}} at the tenth. The default graph returns {{out:blurred-or-lost:default_graph_returned_at_place_1}} at the first place and {{out:blurred-or-lost:default_graph_returned_at_place_10}} at the tenth. The book's graph returns {{out:blurred-or-lost:book_graph_returned_at_place_1}} at the first place and {{out:blurred-or-lost:book_graph_returned_at_place_10}} at the tenth."
+
+[examples.move-the-mean]
+say = "A script that trains a filled index again on the {{out:move-the-mean:papers_in_largest_field}} papers of the largest field, which replaces the mean and keeps the codes. It measures the index before that, after it, and once every paper has been encoded again. It also prints the distance between the two means, {{out:move-the-mean:distance_between_means}}, and compares their fingerprints, which differ."
+
+[[tables]]
+section = "codes-belong-to-the-mean"
+starts = "| Mean and codes"
+say = "A table of three pairs of mean and codes. The matching pair gives a recall of {{out:move-the-mean:own_mean_recall_alone_titles}} alone and {{out:move-the-mean:own_mean_recall_rescored_100_titles}} after rescoring, with {{out:move-the-mean:own_mean_rescored_100_titles_found}} titles found. The wrong mean with the old codes gives a recall of {{out:move-the-mean:only_mean_replaced_recall_alone_titles}} alone and {{out:move-the-mean:only_mean_replaced_recall_rescored_100_titles}} after rescoring, with {{out:move-the-mean:only_mean_replaced_rescored_100_titles_found}} titles found. The same mean with every paper encoded again gives a recall of {{out:move-the-mean:mean_and_codes_replaced_recall_alone_titles}} alone and {{out:move-the-mean:mean_and_codes_replaced_recall_rescored_100_titles}} after rescoring, with {{out:move-the-mean:mean_and_codes_replaced_rescored_100_titles_found}} titles found."
+
+[words]

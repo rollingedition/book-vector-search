@@ -1,0 +1,39 @@
+# Chapter walk-a-graph's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"2609.08639" = "paper two six zero nine, zero eight six three nine,"
+"2610.20058" = "paper two six one zero, two zero zero five eight,"
+"A scores 1 and links" = "Paper A scores one, and links"
+"LaTeX" = "lah tech"
+"SHA" = "S H A"
+
+[[blocks]]
+section = "neighbour-graph"
+starts = "if len(kept) >= ef and -negative"
+say = "Two lines from the library's walk. The first stops the walk once the best paper still to open scores below the worst paper kept. The second keeps a new paper, and later opens it, only if the kept list has room or the paper beats the worst one kept."
+
+[[tables]]
+section = "search-width"
+starts = "| Width |"
+say = "A table of the graph at five search widths, from 16 to 256. For each it gives the titles found of 2,000, recall on titles, recall on abstracts, and comparisons per title. All four rise with the width: from {{out:ef-sweep:efSearch_16_titles_found}} titles at {{out:ef-sweep:efSearch_16_work_titles}} comparisons, to {{out:ef-sweep:efSearch_256_titles_found}} titles at {{out:ef-sweep:efSearch_256_work_titles}}."
+
+[examples.greedy-walk]
+say = "A walk over the first 5,000 papers opens them one at a time, each the best it has reached. At width 1 it opens {{out:greedy-walk:width_1_papers_opened}} papers and ends outside the true ten. At width 16 it opens {{out:greedy-walk:papers_opened}}, scores {{out:greedy-walk:distances_taken}}, and returns {{out:greedy-walk:true_ten_found}} of the true ten. The first five steps are listed with their scores, and the paper it misses is named by its ID and field."
+
+[examples.hnsw-by-hand]
+say = "The first 5,000 papers are linked in several ways, and each is searched with 1,000 abstract queries: one-way links to the 16 nearest and to the 24 nearest, two-way links, the bottom layer of a hand-built graph alone, the whole of it, and the same graph without the neighbour rule. Each gives its recall at ten and its work per query. Four of them also give their links per paper and how many papers no link leads to. faiss's graph comes last."
+
+[examples.ef-sweep]
+say = "The graph is searched at five widths, from 16 to 256, over all the title and abstract queries. Each width prints its recall on both sets, its work per title, and how many of the 2,000 titles it finds. Two steps, from 16 to 64 and from 64 to 256, give the titles won and the work added. The chosen width is {{out:ef-sweep:chosen_ef_search}}, and the links take {{out:ef-sweep:link_bytes_per_paper}} bytes a paper."
+
+[examples.clusters-or-graph]
+say = "The graph at width 64 and the clusters at 24 lists are compared on the title queries, by recall and by work. The example then finds the chapter's opening paper by its ID, counts the clusters' lists before it, and checks that the graph finds it at three widths. The figure draws both sweeps."
+
+[examples.papers-nobody-can-reach]
+say = "Papers that no link leads to on the bottom layer are counted over all 100,000 papers. There are {{out:papers-nobody-can-reach:no_way_in}}, and a walk along every link from the entry paper misses the same ones. Each is searched with its own vector at three widths, and none is found. One is named. A sample of 10,000 papers is searched in the same way, with the number missed at each width."
+
+[examples.one-graph-or-many]
+say = "The first 20,000 papers are built into faiss's graph at one, two and four threads, and into usearch's graph three times at one thread and three times at two. The example prints, as yes or no, whether the builds give the same graph, and whether the usearch graphs return the same ten papers for each title that is in the graph."

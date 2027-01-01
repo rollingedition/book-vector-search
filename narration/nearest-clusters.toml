@@ -1,0 +1,39 @@
+# Chapter nearest-clusters's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.clusters-by-hand]
+say = "The k-means loop is written out one round at a time over all the papers, and each round prints how many papers changed list. The example then prints the size of the smallest, median and largest lists, how many lists are mostly one field, and the three commonest fields in the most mixed list and in the largest. It also checks that the library's faster k-means gives the same centres."
+
+[examples.ivf-by-hand]
+say = "One title about modular curves is searched by hand, first with one list opened and then with 16. For each, the example prints the papers on those lists, the comparisons made, and how many of the title's true ten came back. The same search then runs on all 2,000 abstracts and prints their average recall and work, with the cheapest and the costliest search. A check confirms that faiss returns the same ten papers for every abstract."
+
+[examples.probe-sweep]
+say = "Both query sets are searched with 1, 2, 4, 8, 16, 32 and 64 lists opened. Each setting prints its recall and its work, and for titles the number found. The example then picks the smallest setting that reaches the target of 0.97 on the tuning half of the abstracts, and prints what that setting scores on the judging half of each set. The figure draws recall against work, with one line for each set."
+
+[examples.how-many-clusters]
+say = "The index is built with 158, 316 and 1,265 clusters. For each count, the example prints recall and work on abstracts with 16 lists opened. It then finds the smallest number of opened lists that reaches the target on the tuning half of the abstracts, and prints the work there, the recall on the judging half, and the recall and the number found on titles."
+
+[examples.border-queries]
+say = "The first part groups the abstracts by how close each is to a border between two clusters, and prints the recall of each group with one list opened. The second part counts the titles whose paper exact search puts first and whose list is outside the 16 nearest, and prints how far off those lists are. It ends with one such title, whose paper is in the 17th nearest list. It prints the comparisons at 16 lists and at 17, and the difference between them."
+
+[[tables]]
+section = "the-rule-of-thumb"
+starts = "| Clusters | Recall at `nprobe` 16 |"
+say = "A table of three rows, for 158, 316 and 1,265 clusters. Each row gives recall and work on abstracts with 16 lists opened, then what it takes to reach the target. With 158 clusters, recall is {{out:how-many-clusters:lists_158_nprobe_16_recall_abstracts}} for {{out:how-many-clusters:lists_158_nprobe_16_work_abstracts}} comparisons, and the target takes {{out:how-many-clusters:lists_158_at_target_nprobe}} lists and {{out:how-many-clusters:lists_158_at_target_work_abstracts}} comparisons. With 316 clusters, recall is {{out:how-many-clusters:lists_316_nprobe_16_recall_abstracts}} for {{out:how-many-clusters:lists_316_nprobe_16_work_abstracts}} comparisons, and the target takes {{out:how-many-clusters:lists_316_at_target_nprobe}} lists and {{out:how-many-clusters:lists_316_at_target_work_abstracts}} comparisons. With 1,265 clusters, recall is {{out:how-many-clusters:lists_1265_nprobe_16_recall_abstracts}} for {{out:how-many-clusters:lists_1265_nprobe_16_work_abstracts}} comparisons, and the target takes {{out:how-many-clusters:lists_1265_at_target_nprobe}} lists and {{out:how-many-clusters:lists_1265_at_target_work_abstracts}} comparisons."
+
+[terms]
+"2609.03089" = "paper two six zero nine, zero three zero eight nine,"
+"N/K" = "N over K"
+"pN/K" = "p times N over K"
+"IndexIVF" = "index I V F"
+"TDCOSMO" = "T D cosmo"
+"XXIX" = "twenty nine"
+"JWST/NIRSpec" = "J W S T slash N I R spec"
+"IFU" = "I F U"
+"astro-ph" = "astro ph"
+"k-means" = "k means"
+"ivf.kmeans" = "I V F dot k means"
+
+[words]

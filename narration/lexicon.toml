@@ -1,0 +1,18 @@
+# The readings every chapter shares, so a listener hears one word for one name in every chapter. A chapter's own
+# readings go in its narration/{chapter_id}.toml; this file wins where both give a reading.
+
+[terms]
+# Exact, case-sensitive replacements, at word boundaries.
+"HNSW" = "H N S W"
+"IVF" = "I V F"
+"RaBitQ" = "rabbit Q"
+"arXiv" = "archive"
+"efSearch" = "ef search"
+"efConstruction" = "ef construction"
+"pgvector" = "P G vector"
+
+[words]
+# Case-insensitive whole words.
+"nprobe" = "n probe"
+"usearch" = "you search"
+"faiss" = "face"

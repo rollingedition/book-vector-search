@@ -1,0 +1,418 @@
+# The terms this book defines, each quoted from its own sentence (writing standards W-77 to W-80).
+
+context = "search-and-recommendation"          # the context of every concept below that names none of its own
+
+# The vector-index concept sits in the vector-databases skill; the other search, index and code concepts in the book's default context.
+[[concepts]]
+id = "vector-index"
+term = "vector index"
+context = "vector-databases"
+definition = "A vector index is a structure that finds the stored vectors nearest to a query with less work than comparing the query with every one in full."
+section = "build-a-finder"
+example = "find-by-title"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/approximate-nearest-neighbour-index"]
+
+[[concepts]]
+id = "embedding"
+term = "embedding"
+aliases = ["vector embedding"]
+context = "semantic-search"
+definition = "An embedding is a list of numbers, a vector, that a neural network computes for an item such as a piece of text. Items close in meaning get vectors that point in nearly the same direction, so a program can compare them by arithmetic."
+section = "the-collection"
+example = "load-the-papers"
+agrees = [{ book = "primer-on-search-relevance", definition = "An embedding is a list of numbers, a vector, that a neural network computes for a piece of text." }]
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/natural-language-processing/embedding"]
+
+[[concepts]]
+id = "dot-product"
+term = "dot product"
+aliases = ["inner product"]
+definition = "The dot product of two vectors is the number you get by multiplying them position by position and adding up the results. Among vectors of the same length, it is larger the more nearly they point the same way."
+section = "what-near-means"
+example = "near-by-hand"
+agrees = [{ book = "primer-on-search-relevance", definition = "The dot product multiplies two vectors number by number and adds up the results, so it equals the cosine times both lengths." }]
+
+[[concepts]]
+id = "cosine-similarity"
+term = "Cosine similarity"
+aliases = ["cosine"]
+definition = "Cosine similarity is the cosine of the angle between two vectors: 1 when they point the same way, -1 when they point in opposite directions. It is their dot product divided by the product of their lengths, so it compares directions and ignores length."
+section = "what-near-means"
+example = "near-by-hand"
+agrees = [{ book = "primer-on-search-relevance", definition = "Cosine similarity is the cosine of the angle between two vectors: 1 when they point the same way, 0 at right angles and −1 when they point in opposite directions." }]
+
+[concepts.relations]
+computed-from = ["dot-product"]
+same-as = ["https://rollingedition.com/concepts/artificial-intelligence/cosine-similarity"]
+
+[[concepts]]
+id = "exact-search"
+term = "exact search"
+aliases = ["exact scan", "brute-force search"]
+definition = "Exact search compares a query with every vector in a collection and returns the ones that score highest, so it never misses a nearest neighbour."
+section = "ask-in-words"
+example = "ask-a-question"
+agrees = [{ book = "primer-on-search-relevance", definition = "Exact search compares the query with every product and keeps the best k, so it never misses one." }]
+
+[[concepts]]
+id = "ground-truth"
+term = "ground truth"
+definition = "Ground truth is the set of right answers that a system's output is scored against."
+section = "ground-truth"
+example = "exact-ground-truth"
+
+[concepts.relations]
+computed-from = ["exact-search"]
+prerequisite-of = ["recall-at-k-against-exact-search"]
+
+[[concepts]]
+id = "recall-at-k-against-exact-search"
+term = "Recall at k"
+aliases = ["recall@k"]
+definition = "Recall at k, for a vector index, is the share of a query's k true nearest neighbours that a search returned among its first k results."
+section = "recall-at-ten"
+example = "recall-by-hand"
+agrees = [{ book = "primer-on-search-relevance", definition = "An ANN index's quality is its recall@k against exact search: the share of exact search's top k that it also returns." }]
+
+[concepts.relations]
+measured-from = ["ground-truth"]
+
+[[concepts]]
+id = "hnsw"
+term = "HNSW"
+aliases = ["hierarchical navigable small world"]
+definition = "HNSW, short for hierarchical navigable small world, is a graph index built in layers. A search starts on a sparse top layer to get near the query quickly, and does its full walk on the bottom layer, which holds every vector."
+section = "walk-a-graph"
+example = "hnsw-by-hand"
+agrees = [{ book = "primer-on-search-relevance", definition = "HNSW, short for hierarchical navigable small world, is a graph index." }]
+
+[concepts.relations]
+broader = ["graph-index"]
+implemented-by = [{ to = "faiss-cpu", versions = ">=1.16" }]
+
+[[concepts]]
+id = "graph-index"
+term = "graph index"
+definition = "A graph index is a vector index that links each vector to others near it. A search starts at one vector and follows the links towards the query, so it compares the query with only a small part of the collection."
+section = "neighbour-graph"
+example = "greedy-walk"
+
+[concepts.relations]
+broader = ["vector-databases/vector-index"]
+implemented-by = [{ to = "usearch", versions = ">=2.26" }]
+
+[[concepts]]
+id = "greedy-walk"
+term = "greedy walk"
+aliases = ["greedy search", "greedy routing"]
+definition = "A greedy walk is a search of a graph index that always moves to the linked vector nearest the query, and stops when none is nearer. It makes few comparisons, and it can stop at a dead end short of the best answer."
+section = "neighbour-graph"
+example = "greedy-walk"
+
+[[concepts]]
+id = "search-width"
+term = "search width"
+aliases = ["efSearch", "beam width"]
+definition = "Search width is how many of the best vectors found so far a graph search keeps while it walks. A wider search opens more links, so it misses less and costs more."
+section = "neighbour-graph"
+example = "ef-sweep"
+
+[[concepts]]
+id = "inverted-file"
+term = "inverted file"
+aliases = ["IVF"]
+definition = "An inverted file is a vector index that sorts the vectors into clusters and keeps a list of the vectors in each. A search opens only the few lists whose cluster centres lie nearest the query, and skips the rest."
+section = "inverted-file"
+example = "ivf-by-hand"
+
+[concepts.relations]
+broader = ["vector-databases/vector-index"]
+prerequisite-of = ["probing"]
+implemented-by = [{ to = "faiss-cpu", versions = ">=1.16" }]
+
+[[concepts]]
+id = "probing"
+term = "probing"
+aliases = ["probe"]
+definition = "Probing is opening one of the clusters of an inverted file during a search, and comparing the query with every vector on its list. The more clusters a search probes, the less it misses and the more it costs."
+section = "inverted-file"
+example = "probe-sweep"
+
+[[concepts]]
+id = "k-means"
+term = "k-means"
+definition = "K-means is an algorithm that sorts points into a chosen number of groups. It files each point under its nearest centre, moves each centre to the mean of its points, and repeats, so that the groups settle where the points are dense."
+section = "k-means-by-hand"
+example = "clusters-by-hand"
+
+[[concepts]]
+id = "spherical-k-means"
+term = "spherical k-means"
+definition = "Spherical k-means is k-means that compares points by direction: each joins the centre with the highest dot product, and each centre is rescaled to a fixed length after it moves."
+section = "k-means-by-hand"
+example = "clusters-by-hand"
+
+[concepts.relations]
+broader = ["k-means"]
+
+[[concepts]]
+id = "cluster"
+term = "cluster"
+definition = "A cluster is a group of points that a clustering method puts together because they lie near one another."
+section = "k-means-by-hand"
+example = "clusters-by-hand"
+
+[[concepts]]
+id = "quantization"
+term = "Quantization"
+aliases = ["vector quantization"]
+definition = "Quantization is the replacement of a vector's numbers, one at a time or in groups, by short codes that stand for approximate values. It saves memory, and scores computed from the codes are estimates."
+section = "shrink-vectors"
+example = "one-byte-by-hand"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/fine-tuning/quantization"]
+
+[[concepts]]
+id = "scalar-quantization"
+term = "scalar quantization"
+aliases = ["scalar code"]
+definition = "Scalar quantization is a way to shorten a vector: each number is stored on its own in fewer bits, often one byte in place of four. The result is a scalar code."
+section = "one-byte-per-number"
+example = "one-byte-by-hand"
+
+[concepts.relations]
+broader = ["quantization"]
+
+[[concepts]]
+id = "product-quantization"
+term = "product quantization"
+aliases = ["product code", "PQ"]
+definition = "Product quantization is a way to shorten a vector: it is cut into parts, and each part is stored as the number of the nearest entry in that part's own list of typical values. The result is a product code."
+section = "product-codes"
+example = "product-codes-by-hand"
+
+[concepts.relations]
+broader = ["quantization"]
+
+[[concepts]]
+id = "codebook"
+term = "codebook"
+definition = "A codebook is a numbered list of typical vectors, learned from data. Storing the number of the nearest entry in place of a vector saves space and loses the difference between the two."
+section = "product-codes"
+example = "product-codes-by-hand"
+
+[concepts.relations]
+part-of = ["product-quantization"]
+
+[[concepts]]
+id = "rescoring"
+term = "rescoring"
+definition = "Rescoring is a second pass that takes the candidates a search ranked first with shortened vectors and scores them again with the full ones. It repairs their order, but can't bring back an item that wasn't among them."
+section = "rescore-the-short-list"
+example = "rescore-depth"
+
+[[concepts]]
+id = "binary-quantization"
+term = "binary quantization"
+aliases = ["sign code", "binary code"]
+definition = "Binary quantization is a way to shorten a vector to one bit for each number, set when the number is above a reference value, usually zero. The result is called a sign code, or a binary code."
+section = "keep-the-sign"
+example = "sign-bits-by-hand"
+
+[concepts.relations]
+broader = ["quantization"]
+
+[[concepts]]
+id = "hamming-distance"
+term = "Hamming distance"
+definition = "Hamming distance is the number of positions at which two sequences of equal length, such as two strings of bits, differ."
+section = "keep-the-sign"
+example = "sign-bits-by-hand"
+
+[[concepts]]
+id = "centring"
+term = "centring"
+aliases = ["centering"]
+definition = "Centring a set of vectors means subtracting the set's average from each one. Each number then says how far its vector lies above or below the average, so a code that keeps only the sign can tell apart vectors that all lean one way."
+section = "centring-the-vectors"
+example = "centre-first"
+
+[[concepts]]
+id = "rabitq"
+term = "RaBitQ"
+definition = "RaBitQ is a method that shortens vectors to one or a few bits for each number, after subtracting a centre, such as their mean, and rotating all in the same random way. Stored corrections let it estimate distances and dot products with a known error bound."
+section = "rabitq-by-hand"
+example = "rabitq-two-corrections"
+
+[concepts.relations]
+broader = ["quantization"]
+implemented-by = [{ to = "faiss-cpu", versions = ">=1.16" }]
+
+[[concepts]]
+id = "tombstone"
+term = "tombstone"
+definition = "A tombstone is a mark that says an item has been deleted while its record stays in place. It suits records that are costly, or unsafe, to remove at once."
+section = "deletes"
+example = "delete-and-search"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-engineering/tombstone"]
+
+[[concepts]]
+id = "compaction"
+term = "compaction"
+definition = "Compaction is rewriting stored data without the parts that are deleted or out of date, so that reads stop paying for them."
+section = "deletes"
+example = "delete-and-search"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-engineering/compaction"]
+
+[[concepts]]
+id = "churn"
+term = "churn"
+definition = "Churn is the steady replacement of a collection's items, some arriving as others leave."
+section = "churn"
+example = "turn-over-the-collection"
+
+# Filtered search: a filter's meaning sits in the vector-databases skill, where no other book's filter is defined.
+[[concepts]]
+id = "filter"
+term = "filter"
+context = "vector-databases"
+definition = "A filter is a condition that an item must meet to appear in search results, such as a date range or a licence."
+section = "the-filter-comes-last"
+example = "filter-afterwards"
+
+[[concepts]]
+id = "post-filtering"
+term = "post-filtering"
+aliases = ["post-filter"]
+context = "vector-databases"
+definition = "Post-filtering is running a search first and then removing the results that fail a condition. It works with any index, but a strict condition can leave few results or none."
+section = "after-the-search"
+example = "filter-after"
+
+[concepts.relations]
+contrasts-with = ["pre-filtering", "in-search-filtering"]
+
+[[concepts]]
+id = "pre-filtering"
+term = "pre-filtering"
+aliases = ["pre-filter"]
+context = "vector-databases"
+definition = "Pre-filtering is applying a condition before a search ranks anything, so that only the items that meet it can take a place in the results."
+section = "scan-the-survivors"
+example = "scan-what-is-left"
+
+[[concepts]]
+id = "in-search-filtering"
+term = "in-search filtering"
+aliases = ["in-search filter"]
+context = "vector-databases"
+definition = "In-search filtering is checking a condition while an index is being searched, so that only items that meet it can enter the results, though the search may pass through others on its way."
+section = "inside-the-index"
+example = "filter-inside"
+
+[[concepts]]
+id = "selectivity"
+term = "selectivity"
+context = "vector-databases"
+definition = "Selectivity is the share of a collection that a filter passes, so a low selectivity means a filter that few items pass."
+section = "related-questions"
+example = "related-or-random"
+
+[[concepts]]
+id = "recall-under-a-filter"
+term = "recall under a filter"
+aliases = ["filtered recall"]
+context = "vector-databases"
+definition = "Recall under a filter is the share of the true nearest items, counted only among those that pass the filter, that a search returned. When fewer items pass than were asked for, it is the share of those that pass."
+section = "scan-the-survivors"
+example = "scan-what-is-left"
+
+[concepts.relations]
+measured-from = ["search-and-recommendation/ground-truth"]
+
+[[concepts]]
+id = "iterative-scan"
+term = "iterative scan"
+aliases = ["iterative index scan"]
+context = "vector-databases"
+definition = "An iterative scan is a way to search a vector index that goes back for more candidates when a filter or deleted rows leave too few results."
+section = "filters-come-back-short"
+example = "filtered-in-sql"
+applies_to = ["pixeltable-pgserver"]
+
+[[concepts]]
+id = "query-plan"
+term = "query plan"
+context = "data-engineering"
+definition = "A query plan is the list of steps that a database follows to run a query, such as reading an index or sorting a whole table. Two plans can return the same rows at very different costs."
+section = "read-the-plan"
+example = "does-the-plan-use-the-index"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-warehousing/explain"]
+
+[[concepts]]
+id = "partial-index"
+term = "partial index"
+context = "data-engineering"
+definition = "A partial index is a database index that covers only the rows of a table that meet a fixed condition. It is smaller than a full index, and a search through it meets no row that fails the condition."
+section = "filters-come-back-short"
+example = "filtered-in-sql"
+
+# Evaluation terms whose meaning sits in the model-evaluation area, where the other books' same addresses are.
+[[concepts]]
+id = "held-out-set"
+term = "held-out set"
+aliases = ["held-out"]
+context = "model-evaluation"
+definition = "A held-out set is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score is a fair estimate of how the system will do on data it has not seen."
+section = "tune-then-judge"
+example = "tuned-and-held-out"
+agrees = [{ book = "machine-learning-with-tabular-data", definition = "A held-out set is kept out of every choice and scored only to report a result" }]
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/llm-evaluation/held-out", "https://rollingedition.com/concepts/prompt-engineering/held-out", "https://rollingedition.com/concepts/document-parsing/held-out-set"]
+
+[[concepts]]
+id = "bootstrap-interval"
+term = "bootstrap interval"
+aliases = ["bootstrap confidence interval"]
+context = "model-evaluation"
+definition = "A bootstrap interval is a range for a figure measured on a sample, found by redrawing the sample many times, with repeats, and keeping the middle of the results, usually 95 per cent. It estimates how far another sample could have moved the figure."
+section = "how-many-queries-are-enough"
+example = "how-many-queries"
+agrees = [{ book = "machine-learning-with-tabular-data", definition = "A bootstrap interval resamples the scored calls with replacement 2,000 times, recomputes the score each time, and keeps the middle 95% of the results." }]
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/bootstrap-interval"]
+
+# Release terms: the margin's meaning sits in experimentation, the gate's in mlops.
+[[concepts]]
+id = "margin"
+term = "margin"
+aliases = ["non-inferiority margin"]
+context = "experimentation"
+definition = "A margin, in full a non-inferiority margin, is how much worse a change may make a measure before a team rejects it, fixed before the change is tested."
+section = "gate-a-change"
+example = "upgrade-gate"
+agrees = [{ book = "experimentation-and-ab-testing", definition = "A margin is how far a guardrail may move the wrong way before the team treats the change as harm." }]
+
+[[concepts]]
+id = "gate"
+term = "gate"
+context = "mlops"
+definition = "A gate is an automatic check that stops a change from shipping unless its measurements meet rules fixed in advance."
+section = "gate-a-change"
+example = "upgrade-gate"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/llm-evaluation/gate", "https://rollingedition.com/concepts/prompt-engineering/gate", "https://rollingedition.com/concepts/data-governance/gate", "https://rollingedition.com/concepts/document-parsing/gate"]

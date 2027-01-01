@@ -1,0 +1,41 @@
+# Chapter measure-misses's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.exact-ground-truth]
+say = "Exact search gives each title's ten best papers, with ties broken by row number. faiss's flat index is checked against it. It prints three title queries with a tie inside their top eleven, the count of titles exact search finds, and the agreements on order and on set. For the one query whose sets differ, it prints the two rows that were chosen and their tied score, which is about three point two million."
+
+[examples.recall-by-hand]
+say = "For the first title that the default graph loses, the true ten are printed beside the graph's ten, with a star on each paper that is in both lists. The title's own paper is first in the true ten and has no star, and {{out:recall-by-hand:first_title_true_ten_returned}} of the ten have one. For all the titles, it prints the average recall, {{out:recall-by-hand:recall_titles}}, and how many titles get fewer than nine of their true ten, or none. Last come the first title that gets none, and the graph's first answer for it."
+
+[examples.titles-against-abstracts]
+say = "The same default graph is run on both sets of queries. It prints the mean recall on titles, {{out:titles-against-abstracts:recall_titles}}, and on abstracts, {{out:titles-against-abstracts:recall_abstracts}}. For each set it counts the queries that get fewer than nine of their true ten, and those that get none. Its figure draws both sets' recalls, sorted from the worst query."
+
+[examples.wrong-metric-by-default]
+say = "Exact search is run by squared distance instead of the dot product, and its lists are scored against the dot product truth. It prints the shortest and longest vector lengths, the recall for each set, the number of title and abstract queries whose top ten differs, and the number of queries whose first place differs. For titles, the first place never differs, and for abstracts it differs for {{out:wrong-metric-by-default:top_paper_differs_abstracts}} queries."
+
+[examples.same-answer-any-thread-count]
+say = "faiss's flat index gives the same ten papers for every title at one, two and four threads. Then one title is scored against every paper with the products added from first to last, and again from last to first. With whole numbers, {{out:same-answer-any-thread-count:scores_changed_whole_numbers}} scores change. With the same vectors as decimals, {{out:same-answer-any-thread-count:scores_changed_decimals}} do."
+
+[examples.how-many-queries]
+say = "The default graph's mean recall on titles is given an interval at three sizes: the first 50 titles, the first 200, and all 2,000. Each size prints its recall, its interval from 10,000 draws, and the interval's width, which falls from {{out:how-many-queries:width_50_queries}} at 50 titles to {{out:how-many-queries:width_2000_queries}} at 2,000."
+
+[terms]
+"(10, 0) and two papers, (8, 7) and (7, 6)" = "ten, zero and two papers. The first is eight, seven and the second is seven, six"
+"0.0000012" = "about one millionth"
+"Count the stars on the left, and you get" = "On the left, the number of papers with a star is"
+"Rows 50004 and" = "Rows fifty thousand and four, and"
+"IndexHNSWFlat" = "index H N S W flat"
+"IndexFlatL2" = "index flat L two"
+"IndexFlatIP" = "index flat I P"
+"NumPy" = "num pie"
+"float32" = "float thirty two"
+"L2" = "L two"
+"recall@k" = "recall at k"
+"top-k" = "top k"
+"arXiv 2611.22474" = "archive two six one one dot two two four seven four"
+"32-bit" = "thirty two bit"
+"AGI" = "A G I"
+
+[words]

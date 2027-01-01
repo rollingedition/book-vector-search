@@ -1,0 +1,12 @@
+# Book manifest: how this book is cataloged. Validated against the taxonomy on every pull request.
+slug = "vector-search"
+title = "Vector Search"
+subtitle = "Choose, tune, filter, shrink and update a vector index, and know what it misses: clusters, graphs, filtered search, quantized codes, updates and deletes, PostgreSQL, each measured against exact search on real papers."
+summary = "How to measure what a vector index misses, choose one and change it safely: recall against exact search, clusters, graphs, filtered search, scalar, product and one-bit codes, updates and deletes, and PostgreSQL, on a paper finder's arXiv papers."
+status = "live"                      # draft | live | unmaintained | retired
+level = "in-practice"                 # foundations | in-practice
+reader = "For engineers who put embeddings in a vector index, kept the defaults and shipped, and now need to know what the index misses."
+skills = ["vector-databases", "semantic-search", "search-evaluation"]   # 1 to 5; the first is primary
+line = "main"                        # edition line
+core_libraries = ["numpy", "faiss-cpu", "usearch", "pixeltable-pgserver", "pg8000", "sqlite-vec", "onnxruntime", "tokenizers"]   # names only; versions are pinned in examples/requirements.txt
+sponsor = ""

@@ -1,0 +1,99 @@
+# Chapter choose-and-prove's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"97c5652e0e" = "the same fingerprint"
+"+0.0033" = "plus zero point zero zero three three"
+"+0.0040" = "plus zero point zero zero four zero"
+"-0.4" = "minus nought point four"
+"+0.4" = "plus zero point four"
+"-0.6" = "minus zero point six"
+"+0.6" = "plus zero point six"
+"ivfflat" = "I V F flat"
+"−0.6" = "minus nought point six"
+"−0.4" = "minus nought point four"
+"−1" = "minus one"
+"IndexIDMap2" = "index I D map two"
+"IndexIVFScalarQuantizer" = "index I V F scalar quantizer"
+
+[words]
+
+[[tables]]
+section = "the-exact-baseline"
+starts = "| Design | Memory at 1 million papers"
+say = "The memory that each design needs at 1, 10 and 100 million papers, in gigabytes. At 1 million, exact search needs {{out:bytes-at-scale:1000000_papers_exact_memory_gb}}, clusters {{out:bytes-at-scale:1000000_papers_clusters_memory_gb}} and a graph {{out:bytes-at-scale:1000000_papers_graph_memory_gb}}, all with the full vectors in memory. One-byte codes need {{out:bytes-at-scale:1000000_papers_one_byte_memory_gb}} and one-bit codes {{out:bytes-at-scale:1000000_papers_one_bit_memory_gb}}, with the full vectors on disk. Each tenfold growth multiplies every row by about ten."
+
+[[tables]]
+section = "tune-then-judge"
+starts = "| Design | Setting tuned on abstracts"
+say = "The setting of three designs, tuned on abstracts alone and then on both query sets. The 316 clusters go from nprobe 16 to {{out:tuned-and-held-out:pick_clusters_316}}, the 1,265 clusters from {{out:how-many-clusters:lists_1265_at_target_nprobe}} to {{out:tuned-and-held-out:pick_clusters_1265}}, and the graph from width 64 to {{out:tuned-and-held-out:pick_graph}}. On the judging half their recall on titles is {{out:tuned-and-held-out:judging_clusters_316_titles}}, {{out:tuned-and-held-out:judging_clusters_1265_titles}} and {{out:tuned-and-held-out:judging_graph_titles}}, and each is higher on abstracts."
+
+[[tables]]
+section = "choosing-a-design"
+starts = "| What runs out |"
+say = "The recommendation in four rows. When nothing runs out, take exact search, and pay a comparison with every paper. When memory runs out, take one-byte codes with the full vectors on disk, or one-bit codes when those don't fit: every code is still compared, and each question reads from the disk. When comparisons run out, take clusters, or a graph if papers are rarely withdrawn, and give up some titles and tune each filter. When both run out, put one-byte codes inside clusters, and give up what clusters do, with reads from disk."
+
+[[tables]]
+section = "choosing-a-design"
+starts = "| Design, setting at 100,000 papers"
+say = "Seven designs on the judging half. Exact search and both kinds of code find {{out:the-decision-table:exact_titles_found_of_1000}} titles of 1,000. The 316 clusters find {{out:the-decision-table:clusters_316_titles_found_of_1000}}, with or without codes in their lists, the 1,265 clusters {{out:the-decision-table:clusters_1265_titles_found_of_1000}} and the graph {{out:the-decision-table:graph_titles_found_of_1000}}. Recall on titles is {{out:the-decision-table:sq8_recall_titles}} for one-byte codes, and between {{out:the-decision-table:clusters_1265_recall_titles}} and {{out:the-decision-table:clusters_316_recall_titles}} for the other approximate designs. For each title the graph compares {{out:the-decision-table:graph_work_titles}} vectors, the 316 clusters {{out:the-decision-table:clusters_316_work_titles}}, and exact search {{out:the-decision-table:exact_work_titles}}."
+
+[[tables]]
+section = "a-filter-nobody-tuned"
+starts = "| Design | Recall from inside math"
+say = "The same designs when only math papers may be returned, at settings that nobody tuned for it. Exact search and one-byte codes reach {{out:the-decision-table-filtered:sq8_recall_outside}} for questions from inside math and from outside. One-bit codes reach {{out:the-decision-table-filtered:rabitq_recall_inside}} and {{out:the-decision-table-filtered:rabitq_recall_outside}}. The 316 clusters reach {{out:the-decision-table-filtered:clusters_316_recall_inside}} from inside and {{out:the-decision-table-filtered:clusters_316_recall_outside}} from outside, and the graph {{out:the-decision-table-filtered:graph_recall_inside}} and {{out:the-decision-table-filtered:graph_recall_outside}}, with {{out:the-decision-table-filtered:graph_short_answers}} short answers. Every design can delete a paper except the graph in faiss. PostgreSQL offers exact search, clusters and the graph, and none of the codes."
+
+[[tables]]
+section = "gate-a-change"
+starts = "| Title | Old index | New index |"
+say = "Five invented titles. A and D find their paper under both indexes. B finds it only under the old one, a change of minus one. C finds it only under the new one, a change of plus one. E finds it under neither."
+
+[[tables]]
+section = "when-a-clause-fails"
+starts = "| Title queries |"
+say = "How often a harmless change passes, by the number of title queries. With 1,000 titles it passes {{out:how-many-titles:1000_titles_harmless_passes}} of the time, with 2,000 titles {{out:how-many-titles:2000_titles_harmless_passes}}, and with 4,000 titles {{out:how-many-titles:4000_titles_harmless_passes}}. The interval reaches {{out:how-many-titles:1000_titles_half_width}} either side of the average with 1,000 titles, and {{out:how-many-titles:4000_titles_half_width}} with 4,000."
+
+[[tables]]
+section = "the-bar-is-what-you-have"
+starts = "| Change | Lost, gained |"
+say = "Five changes to codes. From the graph to one-bit codes at depth 100, no title is lost and {{out:gate-the-codes:graph_to_one_bit_100_gained}} are gained, and the change passes, barely, on recall for abstracts. From the graph to one-byte codes at depth 20, no title is lost, {{out:gate-the-codes:graph_to_one_byte_20_gained}} are gained, and the change passes. From exact search to the same one-bit codes, no title is lost, but both clauses for recall fail. At depth 200 the clause for recall on titles still fails. From exact search to one-byte codes at depth 20, nothing is lost or gained, and the change passes."
+
+[[tables]]
+section = "in-service"
+starts = "| Fixed titles | Live searches |"
+say = "What the two readings say together. Both steady: keep the index. The fixed titles have fallen, whatever the live searches do: the papers or the index have changed, so build fresh and compare. The fixed titles are steady and the live searches have fallen: the questions or a filter have changed, so tune again on recent questions and run the gate."
+
+[examples.bytes-at-scale]
+say = "Arithmetic with no index built: for each design, the bytes of one paper times the number of papers, printed as gigabytes of memory and gigabytes of disk at 1, 10 and 100 million papers."
+
+[examples.tuned-and-held-out]
+say = "The clusters and the graph at each setting of a short sweep, with recall on the titles and abstracts of the tuning half. The smallest setting that reaches 0.97 on both is picked, and its recall is then printed for the judging half."
+
+[examples.tuned-codes]
+say = "One-byte codes without rescoring, then each kind of code at each depth from 20 up, with recall on the titles and abstracts of the tuning half. One-byte codes are picked at depth {{out:tuned-codes:pick_sq8}} and one-bit codes at {{out:tuned-codes:pick_rabitq}}. One-byte codes inside clusters are swept by nprobe, and {{out:tuned-codes:pick_sq8_in_lists}} is picked."
+
+[examples.the-decision-table]
+say = "Seven designs at the settings that tuning gave, on the judging half: titles found, recall and comparisons on titles and on abstracts, and the bytes that each holds besides the full vectors."
+
+[examples.the-decision-table-filtered]
+say = "The same seven designs with only math papers allowed. Each prints its recall for the {{out:the-decision-table-filtered:inside_titles}} titles from inside math and the {{out:the-decision-table-filtered:outside_titles}} from outside, and how many searches returned fewer than ten papers."
+
+[examples.delete-from-codes]
+say = "Four faiss indexes of codes with the same tenth of the papers removed. In the two that find a paper by position, the last paper, {{out:delete-from-codes:last_paper}}, then answers as {{out:delete-from-codes:one_byte_last_paper_answers_as}}. In the two that keep a number for each paper, it answers as {{out:delete-from-codes:one_byte_numbered_last_paper_answers_as}}."
+
+[examples.upgrade-gate]
+say = "The gate on two changes from the graph at width 64, with a figure of two panels. Each panel has three bars, one for each clause, and a dashed line at minus the margin. At nprobe 24 the bar for titles found reaches past its line, down to {{out:upgrade-gate:nprobe_24_titles_found_low}}. At nprobe 32 all three bars stay to the right of their lines."
+
+[examples.how-many-titles]
+say = "The chance that a harmless change passes the clause for titles found, worked out by formula for 1,000 to 5,000 titles and checked against 20,000 simulated changes at each size."
+
+[examples.gate-the-codes]
+say = "The same gate on five changes to codes, from two starting points: the graph, and exact search. Each change prints the average and the lower end of its three intervals, the titles lost and gained, and the clauses that failed."
+
+[examples.index-record]
+say = "The record for one-byte codes: the papers, the embedding model, the libraries, the design, a digest that two builds share, recall and titles found on the judging half, recall under the math filter from inside and from outside, and the limit for the weekly check."
+
+[examples.weekly-check]
+say = "Twenty thousand ordinary days and weeks drawn from the judging half's titles, with nothing wrong. {{out:weekly-check:ordinary_days_below_the_record}} of the days fall below the record, and {{out:weekly-check:ordinary_weeks_past_the_limit_of_20000}} of the weeks cross the limit. With a worse index in its place, {{out:weekly-check:worse_weeks_past_the_limit}} of the weeks cross it."

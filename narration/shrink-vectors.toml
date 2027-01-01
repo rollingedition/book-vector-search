@@ -1,0 +1,59 @@
+# Chapter shrink-vectors's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"1 GB" = "one gigabyte"
+"÷" = "divided by"
+"×" = "times"
+"−0.10" = "minus 0.10"
+"−" = "minus"
+"IndexIVFPQ" = "index I V F P Q"
+"IndexHNSWSQ" = "index H N S W S Q"
+"MADV_RANDOM" = "M A D V random"
+
+[examples.one-byte-by-hand]
+say = "A script that gives each number of every paper one byte, its cell between the lowest and highest value that any paper has in that position. It checks that the codes match faiss's own eight-bit quantizer exactly. A paper keeps {{out:one-byte-by-hand:bytes_per_vector}} bytes, and recall at ten comes out at {{out:one-byte-by-hand:recall_titles}} for titles and {{out:one-byte-by-hand:recall_abstracts}} for abstracts."
+
+[examples.product-codes-by-hand]
+say = "A script that cuts each vector into forty-eight parts of eight numbers and stores the number of the nearest centre for each part. It trains the codebooks on ten thousand papers, encodes them all, and scores a hundred titles by adding up table entries. For all hundred, the ten ranked first are the same as faiss's own index returns. Recall at ten for titles, with nothing rescored, is {{out:product-codes-by-hand:recall_titles}}."
+
+[examples.rescore-depth]
+say = "A script in two parts. The first sets the gaps between papers' true scores beside the size of the product code's error, and prints how often the papers in first and in tenth place stay among the code's own ten. The second rescores longer and longer lists of candidates with the full vectors, and prints recall at ten for each depth, for titles and for abstracts. Its figure draws recall on titles against depth."
+
+[examples.deeper-for-more-papers]
+say = "A script that takes a quarter of the collection, then half, then all of it. At each size it makes product codes afresh, and finds the smallest number of candidates, in steps of fifty, whose recall on the tuning abstracts reaches nought point nine seven. The answers are {{out:deeper-for-more-papers:papers_25000_depth_at_target}}, {{out:deeper-for-more-papers:papers_50000_depth_at_target}} and {{out:deeper-for-more-papers:papers_100000_depth_at_target}}."
+
+[examples.rescore-from-disk]
+say = "A script that writes the full vectors to a file, tells the system that its reads will jump about, and rescores each title's twenty best one-byte candidates by asking for only those rows. It checks that the top ten are the same as from memory, and counts the pages that each vector touches, {{out:rescore-from-disk:pages_touched_per_vector_average}} on average."
+
+[examples.retrain-the-codebooks]
+say = "A script that trains a second set of codebooks and searches with them twice: first with the papers' old codes, then with every paper encoded again. With the old codes, {{out:retrain-the-codebooks:only_codebooks_replaced_depth_200_titles_found}} of the two thousand titles find their own paper, even with two hundred candidates rescored. With new codes, recall at that depth is {{out:retrain-the-codebooks:codebooks_and_codes_replaced_depth_200_recall_titles}}. At the end, a fingerprint of the codebooks matches the old set and not the new one."
+
+[[tables]]
+section = "product-codes"
+starts = "| Part |"
+say = "A table for one vector in two parts, with three centres for each part. In part one, centre one is nearest, and its dot product with the query is nought point four four. In part two, centre two is nearest, with a dot product of nought point four five. Centre one of part two has the highest dot product, nought point six five, but lies farther from the part."
+
+[[tables]]
+section = "rescore-the-short-list"
+starts = "| Candidate |"
+say = "A table of four candidates in the order that the codes gave them. By estimated score they run A, B, C, D. By full score they run B, D, A, C, so D moves from fourth place to second."
+
+[[tables]]
+section = "rescore-the-short-list"
+starts = "| Candidates from product codes |"
+say = "A table of product codes at five depths. With ten candidates, recall is {{out:rescore-depth:product_depth_10_recall_titles}} on titles and {{out:rescore-depth:product_depth_10_recall_abstracts}} on abstracts. With two hundred it is {{out:rescore-depth:product_depth_200_recall_titles}} and {{out:rescore-depth:product_depth_200_recall_abstracts}}. Titles found rises far less, from {{out:rescore-depth:product_depth_10_titles_found}} to {{out:rescore-depth:product_depth_200_titles_found}} of two thousand."
+
+[[tables]]
+section = "a-depth-for-your-size"
+starts = "| Papers |"
+say = "A table for three collection sizes. With depth fixed at two hundred, recall falls as the collection grows, from {{out:deeper-for-more-papers:papers_25000_depth_200_tuning_recall_abstracts}} at twenty-five thousand papers to {{out:deeper-for-more-papers:papers_100000_depth_200_tuning_recall_abstracts}} at a hundred thousand. The depth that reaches the target rises from {{out:deeper-for-more-papers:papers_25000_depth_at_target}} to {{out:deeper-for-more-papers:papers_100000_depth_at_target}}. On the judging half, the two smaller sizes end a little short of the target."
+
+[[tables]]
+section = "full-vectors-on-disk"
+starts = "| What memory holds"
+say = "A table of how many papers fit in one gigabyte. Full vectors alone: six hundred and fifty-one thousand. One-byte codes with the full vectors on disk: about two point six million. Product codes with the full vectors on disk: about twenty point eight million, or seventeen point eight if each paper's number is kept too. With the full vectors in memory as well, either code fits fewer papers than having no codes at all."
+
+[words]
