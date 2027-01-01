@@ -39,7 +39,7 @@ If the [ten were taken too early](#after-the-search), take them later: set aside
 
 That puts two ideas together. **Pre-filtering** is applying a condition before a search ranks anything, so that only the items that meet it can take a place in the results. An **exact scan** is [exact search](#ask-in-words) over a chosen set of candidates, with no index to skip any. Its results are the true nearest, and it costs one comparison for each candidate. Here the candidates are the papers that pass.
 
-The scan also settles what a right answer is. **Recall under a filter** is the share of the true nearest items, counted only among those that pass the filter, that a search returned. When fewer items pass than were asked for, it is the share of those that pass. Here ten are asked for, as in [chapter 2](#recall-at-ten). Suppose that only three papers pass and a search returns two of them. Dividing by ten would give 0.2 to a search that could never have scored above 0.3, so its recall is two out of three.
+The scan also settles what a right answer is. **Recall under a filter** is the share of a query's k nearest items, chosen only from those that pass the filter, that a search returned among its first k results. When fewer than k items pass, it is the share of all that pass. Here ten are asked for, as in [chapter 2](#recall-at-ten). Suppose that only three papers pass and a search returns two of them. Dividing by ten would give 0.2 to a search that could never have scored above 0.3, so its recall is two out of three.
 
 A scan's [work](#inverted-file), the number of vectors that it compares with the question, is the number of papers that pass.
 

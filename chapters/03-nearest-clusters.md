@@ -14,7 +14,7 @@ So the sorting has to happen before anyone asks. If papers that point the same w
 
 Nobody has to name the groups. Picture six papers as dots on a sheet, three towards the left edge and three towards the right, and two centres dropped at random, both among the dots on the left. File each dot under the centre nearest to it. One centre gets a dot or two on the left, and the other gets the rest, including everything on the right. Now move each centre to the middle of its own dots. The second centre is pulled to the right, so when the dots are filed again, the ones on the left that it had taken go over to the first centre. File, move, and repeat, and the two centres drift apart until each sits among three dots.
 
-That loop is called k-means. K-means is an algorithm that sorts points into a chosen number of groups. It files each point under its nearest centre, moves each centre to the mean of its points, and repeats, so that the groups settle where the points are dense. A cluster is a group of points that a clustering method puts together because they lie near one another. In k-means, it is the set of points filed under the same centre.
+That loop is called k-means. K-means is an algorithm that sorts points into a chosen number of groups. It files each point under its nearest centre, moves each centre to the mean of its points, and repeats until little changes, which keeps each group's points close to its centre. A cluster is a group of points that a clustering method puts together because they lie near one another. In k-means, it is the set of points filed under the same centre.
 
 The finder ranks by dot product, so its clusters must use the same measure of near. After each move we rescale the centre to length 2,000, the length that [chapter 1](#what-near-means) gave every paper, because otherwise a longer centre would attract papers by its length alone. Spherical k-means is k-means that compares points by direction: each joins the centre with the highest dot product, and each centre is rescaled to a fixed length after it moves. That is the form used here. On the whole collection the loop starts from 316 papers picked at random and runs for 15 rounds. Watch how many papers change list in each. Whether 316 is a good number comes [later](#the-rule-of-thumb).
 
@@ -30,7 +30,7 @@ The loop never sees a field, yet it mostly recovers them. In {{out:clusters-by-h
 
 ## Count one search in the inverted file {#inverted-file}
 
-With the papers filed, the title about modular curves can skip most of them. The structure it searches is an inverted file, which faiss shortens to IVF. An inverted file is a vector index that sorts the vectors into clusters and keeps a list of the vectors in each. A search opens only the few lists whose cluster centres lie nearest the query, and skips the rest. It does that in three steps:
+With the papers filed, the title about modular curves can skip most of them. The structure it searches is an inverted file, which faiss shortens to IVF. An inverted file, in vector search, is a vector index that sorts the vectors into clusters and keeps a list of the vectors in each. A search opens only the few lists whose cluster centres lie nearest the query, and skips the rest. It does that in three steps:
 
 1. Compare the query with all 316 centres.
 2. Pick the centres that score highest.
