@@ -80,7 +80,7 @@ On the collection this is a larger step than centring was. Recall rises from {{o
 
 The sum treats every centred number of a paper as plus or minus one, so it can't tell a paper close to the mean from one far away. It also leaves out part of the score. RaBitQ repairs both, with two numbers stored for each paper.
 
-**RaBitQ** is a method that shortens vectors to one or a few bits for each number, after subtracting a centre, such as their mean, and rotating all in the same random way. Stored corrections let it estimate distances and dot products with a known error bound.
+**RaBitQ** is a method that shortens vectors to one or a few bits for each number, after subtracting a centre, such as their mean, and rotating all in the same random way. Stored corrections let it estimate distances and dot products with an error bound that holds with high probability.
 
 This section builds the one-bit form with the mean as its centre, and without the rotation. faiss leaves that step to you: its [header](https://github.com/facebookresearch/faiss/blob/v1.16.1/faiss/impl/RaBitQuantizer.h) says that the rotation "is performed externally". The error bound in [the method's paper](https://arxiv.org/html/2405.12497) depends on it, so the codes here come without that promise. On your own vectors, measure with a rotation and without.
 
