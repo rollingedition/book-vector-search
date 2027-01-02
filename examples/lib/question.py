@@ -6,7 +6,7 @@ module reads them from the local cache only, so a missing file is an error, not 
 import numpy as np
 import onnxruntime as ort
 from huggingface_hub import hf_hub_download
-from tokenizers import Tokenizer
+from tokenizers import Tokenizer, Truncation
 
 REPO = "BAAI/bge-small-en-v1.5"
 REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"    # the full commit, as models.toml records it
@@ -19,9 +19,9 @@ def _load():
     if not _cache:
         # local_files_only: a pinned file that isn't in the cache raises here, instead of being fetched.
         tok = Tokenizer.from_file(hf_hub_download(REPO, "tokenizer.json", revision=REVISION, local_files_only=True))
-        tok.enable_truncation(256)      # the limit the shipped vectors were made with; the model itself takes 512
+        tok.truncation = Truncation(max_length=256)    # the limit the shipped vectors were made with; the model takes 512
         model = hf_hub_download(REPO, "onnx/model.onnx", revision=REVISION, local_files_only=True)
-        _cache["tok"] = tok
+        _cache["tok"] = tok.compile()      # a Tokenizer holds the settings; only its compiled form encodes
         _cache["sess"] = ort.InferenceSession(model, providers=["CPUExecutionProvider"])
     return _cache["tok"], _cache["sess"]
 
